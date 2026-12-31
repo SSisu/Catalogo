@@ -10,7 +10,8 @@ Para verlo, abre `index.html` en el navegador.
 - `fotos/`: fotos de las fichas y de la portada.
 - `mini/`: miniaturas de la cuadrícula.
 - `originales/`: fotos sin retocar.
-- `igualar-fotos.py`: script que igualó la luz y el color de las fotos. Sus rutas son las del entorno donde se hizo, así que hay que adaptarlas para usarlo en otro sitio.
+- `ampliar-fotos.py`: script que amplió las fotos pequeñas para que se vean nítidas al acercar.
+- `igualar-fotos.py`: script que igualó la luz y el color de las fotos. Las rutas de los dos scripts son las del entorno donde se hicieron, así que hay que adaptarlas para usarlos en otro sitio.
 
 ## Estado
 
