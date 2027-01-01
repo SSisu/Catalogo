@@ -46,18 +46,16 @@ button,select{font:inherit;color:inherit;cursor:pointer}
 .franja p{font:500 13px/1.4 var(--font);letter-spacing:.2em;text-transform:uppercase;color:var(--tierra);margin:10px 0 0}
 main{padding:0 var(--lado)}#cuidados{max-width:1088px;margin:auto;padding-top:16px}
 
-/* Categorías, y contador. La barra se queda fija arriba al bajar */
-.barra{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:0 24px;min-height:60px;background:var(--fondo);border-bottom:1px solid var(--line)}
+/* Categorías centradas. La barra se queda fija arriba al bajar */
+.barra{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:center;min-height:60px;background:var(--fondo);border-bottom:1px solid var(--line)}
 .cats{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 0}.cats::-webkit-scrollbar{display:none}
 .cats button{flex:none;min-height:44px;padding:0 18px;border:0;border-radius:99px;background:none;color:var(--soft)}
 .cats button:hover{color:var(--tierra)}.cats [aria-pressed=true]{background:var(--flor);color:#fff}.cats [aria-pressed=true]:hover{color:#fff}
-.recuento{display:flex;align-items:center;gap:24px;font-size:14px;color:var(--soft);white-space:nowrap}
-.abre,.lado .cierra,.aplica{display:none}
 
 /* Filtros laterales: color y precio */
 .zona{display:grid;grid-template-columns:184px minmax(0,1fr);gap:40px;padding-top:20px}
 .lado{align-self:start;position:sticky;top:80px;max-height:calc(100dvh - 96px);overflow-y:auto;scrollbar-width:thin}
-.lado h2{display:none}.lado fieldset{margin:0;padding:0;border:0}.lado fieldset+fieldset{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.lado fieldset{margin:0;padding:0;border:0}.lado fieldset+fieldset{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
 .lado legend{float:left;width:100%;padding:0;margin-bottom:6px;font:600 21px/1.2 var(--titulos)}.lado legend+div{clear:both}
 .lado label{display:flex;align-items:center;gap:10px;min-height:34px;font-size:15px;cursor:pointer}.lado label:hover span{text-decoration:underline;text-underline-offset:4px}
 .lado b{margin-left:auto;padding-right:4px;font-weight:400;font-size:13px;color:var(--soft)}
@@ -121,17 +119,9 @@ details li::before{content:"";position:absolute;left:0;top:7px;width:9px;height:
 @media(max-width:1180px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.zona{grid-template-columns:168px minmax(0,1fr);gap:28px}}
 @media(max-width:860px){
   :root{--lado:16px}
-  /* La barra se parte en dos: las categorías suben con la página y los filtros se quedan fijos */
-  .barra{display:contents}.cats{gap:4px;margin:0 -16px;padding:8px 16px 0}.cats button{padding:0 clamp(9px,2.9vw,18px);font-size:clamp(11.5px,3.2vw,13px);letter-spacing:.06em}
-  .recuento{position:sticky;top:0;z-index:3;gap:10px;justify-content:space-between;min-height:48px;margin:0 -16px;padding:0 16px;background:var(--fondo);border-bottom:1px solid var(--line)}
-  #cuenta span{display:none}
-  .abre{display:block;min-height:44px;padding:0;border:0;background:none;color:var(--tierra);font-weight:500}.abre b{color:var(--flor-texto)}
-  .zona{display:block;padding-top:14px}
-  .lado{display:none}.lado.abierto{display:block;position:fixed;inset:auto 0 0;top:auto;z-index:10;max-height:82dvh;padding:8px 20px 0;background:var(--fondo);border-radius:16px 16px 0 0;box-shadow:0 0 0 100vmax #3e241980}
-  .lado-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.lado h2{display:block;font-size:28px}
-  .lado .cierra{display:grid;place-items:center;width:44px;height:44px;margin-right:-10px;padding:0;border:0;background:none;font-size:28px;line-height:1}
-  .lado legend+div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}.lado label{min-height:44px;font-size:16px}
-  .aplica{display:block;position:sticky;bottom:0;width:100%;min-height:52px;margin:12px 0;border:0;border-radius:99px;background:var(--flor);color:#fff;font-weight:500;box-shadow:0 12px 0 var(--fondo),0 -8px 12px var(--fondo)}
+  /* En el móvil solo se filtra por categoría */
+  .barra{margin:0 -16px}.cats{gap:2px;padding:4px 8px}.cats button{padding:0 clamp(8px,2.8vw,18px);font-size:clamp(11.5px,3.2vw,13px);letter-spacing:.06em}
+  .zona{display:block;padding-top:16px}.lado{display:none}
   .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 12px}
 }
 @media(max-width:640px){
@@ -154,16 +144,13 @@ details li::before{content:"";position:absolute;left:0;top:7px;width:9px;height:
   <div class="franja"><h1>Catálogo</h1><p>Joyería en arcilla polimérica</p></div>
   <div class="barra">
     <div class="cats" id="cats" role="group" aria-label="Categoría"></div>
-    <div class="recuento"><button class="abre" id="abre" aria-expanded="false" aria-controls="lado">Filtros<b id="n-filtros"></b></button>
-      <p id="cuenta" role="status"></p></div>
   </div>
+  <p class="oculto" id="cuenta" role="status"></p>
   <div class="zona">
     <aside class="lado" id="lado" aria-label="Filtros de color y precio">
-      <div class="lado-top"><h2>Filtros</h2><button id="cierra" class="cierra" aria-label="Cerrar filtros">×</button></div>
       <fieldset><legend>Color</legend><div id="colores"></div></fieldset>
       <fieldset id="g-precio" hidden><legend>Precio</legend><div id="precios"></div></fieldset>
       <button class="limpia" id="limpia" hidden>Quitar filtros</button>
-      <button class="aplica" id="aplica"></button>
     </aside>
     <div><div class="grid" id="grid"></div>
       <div class="vacio" id="vacio" hidden><p>No hay ningún pack con esos filtros.</p><button class="limpia" data-limpia>Quitar filtros</button></div>
@@ -248,8 +235,8 @@ const pinta=()=>{
   $('colores').innerHTML=Object.keys(N).map(c=>[c,dePrecio(base).filter(p=>p.col.includes(c)).length]).filter(([c,k])=>k||colores.has(c)).map(([c,k])=>casilla('color',c,N[c][0],k,colores.has(c),`<i style="background:${N[c][1]}"></i>`)).join('');
   $('g-precio').hidden=!conPrecio;
   $('precios').innerHTML=tramos.map((t,i)=>casilla('precio',i,t[0],deColor(base).filter(p=>p.precio>=t[1]&&p.precio<=t[2]).length,precios.has(i))).join('');
-  $('cuenta').innerHTML=total?(pags>1?`${ini+1} a ${ini+ver.length} de ${total}<span> packs</span>`:total+(total===1?' pack':' packs')):'0 packs';
-  $('n-filtros').textContent=n?` (${n})`:'';$('limpia').hidden=!n;$('aplica').textContent='Ver '+total+(total===1?' pack':' packs');
+  $('cuenta').innerHTML=total?(pags>1?`${ini+1} a ${ini+ver.length} de ${total} packs`:total+(total===1?' pack':' packs')):'0 packs';
+  $('limpia').hidden=!n;
   $('grid').innerHTML=ver.map(tarjeta).join('');$('vacio').hidden=!!total;
   $('paginas').hidden=pags<2;
   $('paginas').innerHTML=`<button data-p="${pagina-1}"${pagina===1?' disabled':''}>Anterior</button>`+Array.from({length:pags},(_,i)=>`<button class="num" data-p="${i+1}" aria-label="Página ${i+1}"${i+1===pagina?' aria-current="page"':''}>${i+1}</button>`).join('')+`<button data-p="${pagina+1}"${pagina===pags?' disabled':''}>Siguiente</button>`;
@@ -262,11 +249,8 @@ $('lado').onchange=e=>{const {g}=e.target.dataset,v=g==='precio'?+e.target.value
 const limpia=()=>{colores.clear();precios.clear();cambia()};
 $('limpia').onclick=limpia;$('vacio').querySelector('button').onclick=limpia;
 $('paginas').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){pagina=+b.dataset.p;pinta();arriba();$('paginas').querySelector('[aria-current]').focus({preventScroll:true})}};
-/* En el móvil los filtros se abren como una hoja desde abajo */
-const hoja=si=>{$('lado').classList.toggle('abierto',si);$('abre').setAttribute('aria-expanded',si);document.documentElement.style.overflow=si?'hidden':'';(si?$('cierra'):$('abre')).focus({preventScroll:true})};
-$('abre').onclick=()=>hoja(true);$('cierra').onclick=$('aplica').onclick=()=>hoja(false);
-$('lado').onclick=e=>{if(e.target===$('lado'))hoja(false)};
-addEventListener('keydown',e=>{if(e.key==='Escape'&&$('lado').classList.contains('abierto'))hoja(false)});
+/* En el móvil no está el filtro de color: al estrechar la ventana se quitan los que hubiera */
+matchMedia('(max-width:860px)').onchange=e=>{if(e.matches)limpia()};
 $('grid').onclick=e=>{const b=e.target.closest('.card');if(b)muestra(lista.findIndex(p=>p.id===b.dataset.id))};
 
 $('pasos').innerHTML=cuidados.map(c=>{const p=packs.find(x=>x.id===c.pack);return `<li class="paso"><div class="pic"><img src="${esc(p.foto)}" alt="" loading="lazy" style="object-position:50% ${c.pos}%"><span class="lupa" style="${redondo(p,c.modelo)}"></span></div><div><h3>${c.t}</h3><p>${c.d}</p></div></li>`}).join('');
