@@ -46,13 +46,12 @@ button,select{font:inherit;color:inherit;cursor:pointer}
 .franja p{font:500 13px/1.4 var(--font);letter-spacing:.2em;text-transform:uppercase;color:var(--tierra);margin:10px 0 0}
 main{padding:0 var(--lado)}#cuidados{max-width:1088px;margin:auto;padding-top:16px}
 
-/* Categorías, contador y orden. La barra se queda fija arriba al bajar */
+/* Categorías, y contador. La barra se queda fija arriba al bajar */
 .barra{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:0 24px;min-height:60px;background:var(--fondo);border-bottom:1px solid var(--line)}
 .cats{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 0}.cats::-webkit-scrollbar{display:none}
 .cats button{flex:none;min-height:44px;padding:0 18px;border:0;border-radius:99px;background:none;color:var(--soft)}
 .cats button:hover{color:var(--tierra)}.cats [aria-pressed=true]{background:var(--flor);color:#fff}.cats [aria-pressed=true]:hover{color:#fff}
-.orden{display:flex;align-items:center;gap:24px;font-size:14px;color:var(--soft);white-space:nowrap}
-.orden select{appearance:none;-webkit-appearance:none;min-height:44px;padding:0 20px 0 6px;border:0;color:var(--tierra);font-weight:500;background:linear-gradient(45deg,transparent 50%,var(--flor) 50%) right 6px center/6px 6px no-repeat,linear-gradient(-45deg,transparent 50%,var(--flor) 50%) right 0 center/6px 6px no-repeat}
+.recuento{display:flex;align-items:center;gap:24px;font-size:14px;color:var(--soft);white-space:nowrap}
 .abre,.lado .cierra,.aplica{display:none}
 
 /* Filtros laterales: color y precio */
@@ -122,10 +121,10 @@ details li::before{content:"";position:absolute;left:0;top:7px;width:9px;height:
 @media(max-width:1180px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.zona{grid-template-columns:168px minmax(0,1fr);gap:28px}}
 @media(max-width:860px){
   :root{--lado:16px}
-  /* La barra se parte en dos: las categorías suben con la página y el orden se queda fijo */
+  /* La barra se parte en dos: las categorías suben con la página y los filtros se quedan fijos */
   .barra{display:contents}.cats{gap:4px;margin:0 -16px;padding:8px 16px 0}.cats button{padding:0 clamp(9px,2.9vw,18px);font-size:clamp(11.5px,3.2vw,13px);letter-spacing:.06em}
-  .orden{position:sticky;top:0;z-index:3;gap:10px;justify-content:space-between;min-height:48px;margin:0 -16px;padding:0 16px;background:var(--fondo);border-bottom:1px solid var(--line)}
-  #cuenta span{display:none}.orden select{width:116px;text-overflow:ellipsis;font-size:16px}
+  .recuento{position:sticky;top:0;z-index:3;gap:10px;justify-content:space-between;min-height:48px;margin:0 -16px;padding:0 16px;background:var(--fondo);border-bottom:1px solid var(--line)}
+  #cuenta span{display:none}
   .abre{display:block;min-height:44px;padding:0;border:0;background:none;color:var(--tierra);font-weight:500}.abre b{color:var(--flor-texto)}
   .zona{display:block;padding-top:14px}
   .lado{display:none}.lado.abierto{display:block;position:fixed;inset:auto 0 0;top:auto;z-index:10;max-height:82dvh;padding:8px 20px 0;background:var(--fondo);border-radius:16px 16px 0 0;box-shadow:0 0 0 100vmax #3e241980}
@@ -155,9 +154,8 @@ details li::before{content:"";position:absolute;left:0;top:7px;width:9px;height:
   <div class="franja"><h1>Catálogo</h1><p>Joyería en arcilla polimérica</p></div>
   <div class="barra">
     <div class="cats" id="cats" role="group" aria-label="Categoría"></div>
-    <div class="orden"><button class="abre" id="abre" aria-expanded="false" aria-controls="lado">Filtros<b id="n-filtros"></b></button>
-      <p id="cuenta" role="status"></p>
-      <label>Ordenar <select id="orden"></select></label></div>
+    <div class="recuento"><button class="abre" id="abre" aria-expanded="false" aria-controls="lado">Filtros<b id="n-filtros"></b></button>
+      <p id="cuenta" role="status"></p></div>
   </div>
   <div class="zona">
     <aside class="lado" id="lado" aria-label="Filtros de color y precio">
@@ -230,15 +228,13 @@ const redondo=(p,i)=>{const z=p.zonas[i],e=.95/Math.max(z[2]-z[0],(z[3]-z[1])*4/
 const encuadre=p=>{const z=p.zonas,[x0,y0]=[0,1].map(k=>Math.min(...z.map(q=>q[k]))),[x1,y1]=[2,3].map(k=>Math.max(...z.map(q=>q[k])));
   const l=Math.min(1,Math.max(x1-x0,y1-y0)+.1),t=(a,c)=>-lim((a+c)/2-l/2,0,1-l)/l*100;return `translate(${t(x0,x1)}%,${t(y0,y1)}%) scale(${1/l})`};
 
-/* FILTROS, ORDEN Y PÁGINAS. El filtro y el orden por precio aparecen solos cuando algún pack tiene "precio". */
+/* FILTROS Y PÁGINAS. El filtro por precio aparece solo cuando algún pack tiene "precio". */
 const POR_PAGINA=8;
 const euros=n=>n.toLocaleString('es-ES',{style:'currency',currency:'EUR'});
 const conPrecio=packs.some(p=>p.precio);
 const tramos=[['Hasta 10 €',0,10],['De 10 a 20 €',10.01,20],['Más de 20 €',20.01,1e9]];
 const tipos=['Todo','Flores','Corazones','Geométricos'];
-const ordenes={destacados:['Destacados'],nombre:['Nombre, de la A a la Z',(a,b)=>a.nombre.localeCompare(b.nombre,'es')],mas:['Más pares primero',(a,b)=>b.pares-a.pares],menos:['Menos pares primero',(a,b)=>a.pares-b.pares],
-  ...(conPrecio?{barato:['Precio, de menor a mayor',(a,b)=>(a.precio||1e9)-(b.precio||1e9)],caro:['Precio, de mayor a menor',(a,b)=>(b.precio||0)-(a.precio||0)]}:{})};
-let filtro='Todo',colores=new Set,precios=new Set,orden='destacados',pagina=1,lista=packs,actual=0,vista=0;
+let filtro='Todo',colores=new Set,precios=new Set,pagina=1,lista=packs,actual=0,vista=0;
 const deTipo=(t,l=packs)=>t==='Todo'?l:l.filter(p=>p.formas.includes(t));
 const deColor=l=>colores.size?l.filter(p=>p.col.some(c=>colores.has(c))):l;
 const dePrecio=l=>precios.size?l.filter(p=>p.precio&&[...precios].some(i=>p.precio>=tramos[i][1]&&p.precio<=tramos[i][2])):l;
@@ -246,7 +242,6 @@ const tarjeta=p=>`<button class="card" data-id="${esc(p.id)}" aria-haspopup="dia
 const casilla=(g,v,texto,n,si,punto='')=>`<label><input type="checkbox" data-g="${g}" value="${v}"${si?' checked':''}>${punto}<span>${texto}</span><b>${n}</b></label>`;
 const pinta=()=>{
   const base=deTipo(filtro);lista=dePrecio(deColor(base));
-  if(ordenes[orden][1])lista=[...lista].sort(ordenes[orden][1]);
   const total=lista.length,pags=Math.max(1,Math.ceil(total/POR_PAGINA));pagina=lim(pagina,1,pags);
   const ini=(pagina-1)*POR_PAGINA,ver=lista.slice(ini,ini+POR_PAGINA),n=colores.size+precios.size;
   $('cats').innerHTML=tipos.map(t=>`<button aria-pressed="${t===filtro}" data-t="${t}">${t}</button>`).join('');
@@ -261,8 +256,6 @@ const pinta=()=>{
 };
 const cambia=()=>{pagina=1;pinta()};
 const arriba=()=>{if($('catalogo').getBoundingClientRect().top<0)$('catalogo').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
-$('orden').innerHTML=Object.entries(ordenes).map(([k,o])=>`<option value="${k}">${o[0]}</option>`).join('');
-$('orden').onchange=e=>{orden=e.target.value;cambia();arriba()};
 $('cats').onclick=e=>{const b=e.target.closest('button');if(b){filtro=b.dataset.t;cambia();$('cats').querySelector('[aria-pressed=true]').focus({preventScroll:true})}};
 $('lado').onchange=e=>{const {g}=e.target.dataset,v=g==='precio'?+e.target.value:e.target.value,s=g==='precio'?precios:colores;
   e.target.checked?s.add(v):s.delete(v);cambia();$('lado').querySelector(`[data-g=${g}][value="${v}"]`)?.focus({preventScroll:true})};
