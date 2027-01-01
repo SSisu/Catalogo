@@ -37,10 +37,13 @@ button,select{font:inherit;color:inherit;cursor:pointer}
 .logo{display:block;fill:currentColor}#logo .pendiente{fill:var(--flor)}
 
 .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.cab{background:var(--luz);display:flex;justify-content:space-between;align-items:center;gap:24px;padding:8px var(--lado)}
+.cab{background:var(--fondo);display:flex;justify-content:space-between;align-items:center;gap:24px;padding:8px var(--lado)}
 .cab a{color:inherit;text-decoration:none}.cab .logo{height:60px;width:auto}
 .cab nav{display:flex;gap:clamp(20px,3vw,40px)}.cab nav a{display:flex;align-items:center;min-height:44px;color:var(--soft)}
 .cab nav a:hover{color:var(--tierra)}.cab nav [aria-current]{color:var(--tierra);box-shadow:inset 0 -2px var(--flor)}
+.franja{background:url(logo/hojas-izq.webp) left center/auto 100% no-repeat,url(logo/hojas-der.webp) right center/auto 100% no-repeat,#f4e0d0;text-align:center;padding:26px 20px 24px;margin-inline:calc(-1*var(--lado))}
+.franja h1{font:500 clamp(2.5rem,4.2vw,3.5rem)/1 var(--titulos);color:var(--tierra);margin:0}
+.franja p{font:500 13px/1.4 var(--font);letter-spacing:.2em;text-transform:uppercase;color:var(--tierra);margin:10px 0 0}
 main{padding:0 var(--lado)}#cuidados{max-width:1088px;margin:auto;padding-top:16px}
 
 /* Categorías, contador y orden. La barra se queda fija arriba al bajar */
@@ -133,6 +136,7 @@ details li::before{content:"";position:absolute;left:0;top:7px;width:9px;height:
   .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 12px}
 }
 @media(max-width:640px){
+  .franja{padding-block:18px 16px;background-image:url(logo/hojas-izq-movil.webp),url(logo/hojas-der-movil.webp)}.franja p{font-size:11px;letter-spacing:.14em;margin-top:6px}
   .cab{padding-block:5px}.cab .logo{height:48px}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nom{margin-top:12px;font-size:21px}.paginas{margin-top:36px}
   .paso{grid-template-columns:minmax(0,1fr);gap:36px}.paso:nth-child(even) .pic{order:0}.lupa{right:12px;bottom:-20px;width:32%}.paso:nth-child(even) .lupa{left:12px}.paso h3{font-size:29px}
@@ -148,7 +152,7 @@ details li::before{content:"";position:absolute;left:0;top:7px;width:9px;height:
   <nav aria-label="Secciones"><a href="#cuidados" data-ir="cuidados">Cuidados</a><a href="#catalogo" data-ir="catalogo">Catálogo</a></nav></header>
 <main>
 <section id="catalogo">
-  <h1 class="oculto">Catálogo de pendientes SISU</h1>
+  <div class="franja"><h1>Catálogo</h1><p>Joyería en arcilla polimérica</p></div>
   <div class="barra">
     <div class="cats" id="cats" role="group" aria-label="Categoría"></div>
     <div class="orden"><button class="abre" id="abre" aria-expanded="false" aria-controls="lado">Filtros<b id="n-filtros"></b></button>
