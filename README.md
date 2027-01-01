@@ -1,16 +1,16 @@
 # SISU: catálogo de joyería de arcilla polimérica
 
-Catálogo web para ver los pendientes, sin opción de compra. Muestra 10 packs con filtros por forma y una ficha para cada uno.
+Catálogo web para ver los pendientes, sin opción de compra. Muestra 10 packs con filtros por forma y una ficha para cada uno, y una pestaña con los cuidados. La composición sigue la del catálogo Barro y Azahar.
 
 Para verlo, abre `index.html` en el navegador.
 
 ## Contenido
 
-- `index.html`: la web completa. Los textos de los packs están en la lista `packs`, y los colores y la tipografía, en `:root`.
-- `fotos/`: fotos de las fichas y de la portada.
+- `index.html`: la web completa. Los textos de los packs están en la lista `packs`, los de los cuidados en `cuidados`, y los colores y la tipografía, en `:root`.
+- `fotos/`: fotos de las fichas. Las dos de portada (`portada.jpg` y `portada-movil.jpg`) ya no se usan.
 - `mini/`: miniaturas de la cuadrícula.
 - `logo/`: logo original en PNG, y versiones vectoriales del logo completo y del símbolo.
-- `estampado.py`: dibuja el estampado de hojas y la sombra de la portada, que están en `logo/`.
+- `estampado.py`: dibuja el estampado de hojas y la sombra de la portada, que están en `logo/`. Ahora no se usan.
 - `originales/`: fotos sin retocar.
 - `ampliar-fotos.py`: script que amplió las fotos pequeñas para que se vean nítidas al acercar.
 - `igualar-fotos.py`: script que igualó la luz y el color de las fotos. Las rutas de los dos scripts son las del entorno donde se hicieron, así que hay que adaptarlas para usarlos en otro sitio.
