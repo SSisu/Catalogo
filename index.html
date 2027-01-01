@@ -49,14 +49,13 @@ main{padding:0 var(--lado)}
 .cats button{flex:none;min-height:44px;padding:0 18px;border:0;border-radius:99px;background:none;color:var(--soft)}
 .cats button:hover{color:var(--tierra)}.cats [aria-pressed=true]{background:var(--flor);color:#fff}.cats [aria-pressed=true]:hover{color:#fff}
 
-/* Filtros laterales: color y precio */
-.zona{display:grid;grid-template-columns:184px minmax(0,1fr);gap:40px;padding-top:20px}
+/* Filtro lateral de precio: solo aparece cuando algún pack tiene precio */
+.zona{padding-top:28px}.zona:has(.lado:not([hidden])){display:grid;grid-template-columns:184px minmax(0,1fr);gap:40px}
 .lado{align-self:start;position:sticky;top:80px;max-height:calc(100dvh - 96px);overflow-y:auto;scrollbar-width:thin}
-.lado fieldset{margin:0;padding:0;border:0}.lado fieldset+fieldset{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.lado fieldset{margin:0;padding:0;border:0}
 .lado legend{float:left;width:100%;padding:0;margin-bottom:6px;font:600 21px/1.2 var(--titulos)}.lado legend+div{clear:both}
 .lado label{display:flex;align-items:center;gap:10px;min-height:34px;font-size:15px;cursor:pointer}.lado label:hover span{text-decoration:underline;text-underline-offset:4px}
 .lado b{margin-left:auto;padding-right:4px;font-weight:400;font-size:13px;color:var(--soft)}
-.lado i{flex:none;width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1px #3e241940}
 .lado input{appearance:none;-webkit-appearance:none;flex:none;width:18px;height:18px;margin:0 0 0 2px;border:1.5px solid #b99c88;border-radius:4px;background:#fff;cursor:pointer}
 .lado input:checked{border-color:var(--flor);background:var(--flor) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='2.4'%3E%3Cpath d='M3 8.5l3.2 3L13 4.5'/%3E%3C/svg%3E") center/14px no-repeat}.lado label:has(:checked) span{color:var(--flor-texto);font-weight:600}
 .limpia{min-height:44px;padding:0;border:0;background:none;color:var(--flor-texto);font-size:14px;text-decoration:underline;text-underline-offset:4px}
@@ -105,12 +104,12 @@ details ul{list-style:none;display:grid;gap:12px;padding-bottom:18px}details li{
 details li::before{content:"";position:absolute;left:0;top:7px;width:9px;height:9px;border-radius:50%;background:var(--bosque)}details b{display:block;font-weight:600;color:var(--tierra)}
 .pasa{display:flex;gap:8px}.pasa button{flex:1;min-height:44px;font-size:12px;border-radius:99px;background:none;border:1px solid var(--flor);color:var(--flor-texto)}.pasa button:hover{background:var(--flor);color:#fff}
 
-@media(max-width:1180px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.zona{grid-template-columns:168px minmax(0,1fr);gap:28px}}
+@media(max-width:1180px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.zona:has(.lado:not([hidden])){grid-template-columns:168px minmax(0,1fr);gap:28px}}
 @media(max-width:860px){
   :root{--lado:16px}
   /* En el móvil solo se filtra por categoría */
   .barra{margin:0 -16px}.cats{gap:2px;padding:4px 8px}.cats button{padding:0 clamp(8px,2.8vw,18px);font-size:clamp(11.5px,3.2vw,13px);letter-spacing:.06em}
-  .zona{display:block;padding-top:16px}.lado{display:none}
+  .zona,.zona:has(.lado:not([hidden])){display:block;padding-top:16px}.lado{display:none}
   .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 12px}
 }
 @media(max-width:640px){
@@ -132,9 +131,8 @@ details li::before{content:"";position:absolute;left:0;top:7px;width:9px;height:
   </div>
   <p class="oculto" id="cuenta" role="status"></p>
   <div class="zona">
-    <aside class="lado" id="lado" aria-label="Filtros de color y precio">
-      <fieldset><legend>Color</legend><div id="colores"></div></fieldset>
-      <fieldset id="g-precio" hidden><legend>Precio</legend><div id="precios"></div></fieldset>
+    <aside class="lado" id="lado" aria-label="Filtro de precio" hidden>
+      <fieldset><legend>Precio</legend><div id="precios"></div></fieldset>
       <button class="limpia" id="limpia" hidden>Quitar filtros</button>
     </aside>
     <div><div class="grid" id="grid"></div>
@@ -202,22 +200,20 @@ const euros=n=>n.toLocaleString('es-ES',{style:'currency',currency:'EUR'});
 const conPrecio=packs.some(p=>p.precio);
 const tramos=[['Hasta 10 €',0,10],['De 10 a 20 €',10.01,20],['Más de 20 €',20.01,1e9]];
 const tipos=['Todo','Flores','Corazones','Geométricos'];
-let filtro='Todo',colores=new Set,precios=new Set,pagina=1,lista=packs,actual=0,vista=0;
+let filtro='Todo',precios=new Set,pagina=1,lista=packs,actual=0,vista=0;
 const deTipo=(t,l=packs)=>t==='Todo'?l:l.filter(p=>p.formas.includes(t));
-const deColor=l=>colores.size?l.filter(p=>p.col.some(c=>colores.has(c))):l;
 const dePrecio=l=>precios.size?l.filter(p=>p.precio&&[...precios].some(i=>p.precio>=tramos[i][1]&&p.precio<=tramos[i][2])):l;
 const tarjeta=p=>`<button class="card" data-id="${esc(p.id)}" aria-haspopup="dialog"><span class="foto"><img src="${esc(p.mini)}" alt="" width="900" height="1200" loading="lazy" style="transform:${encuadre(p)}"></span><span class="nom">${esc(p.nombre)}</span><span class="dato">${p.precio?`<span class="precio">${euros(p.precio)}</span>`:''}${p.pares} pares</span></button>`;
-const casilla=(g,v,texto,n,si,punto='')=>`<label><input type="checkbox" data-g="${g}" value="${v}"${si?' checked':''}>${punto}<span>${texto}</span><b>${n}</b></label>`;
+const casilla=(v,texto,n,si)=>`<label><input type="checkbox" value="${v}"${si?' checked':''}><span>${texto}</span><b>${n}</b></label>`;
 const pinta=()=>{
-  const base=deTipo(filtro);lista=dePrecio(deColor(base));
+  const base=deTipo(filtro);lista=dePrecio(base);
   const total=lista.length,pags=Math.max(1,Math.ceil(total/POR_PAGINA));pagina=lim(pagina,1,pags);
-  const ini=(pagina-1)*POR_PAGINA,ver=lista.slice(ini,ini+POR_PAGINA),n=colores.size+precios.size;
+  const ini=(pagina-1)*POR_PAGINA,ver=lista.slice(ini,ini+POR_PAGINA);
   $('cats').innerHTML=tipos.map(t=>`<button aria-pressed="${t===filtro}" data-t="${t}">${t}</button>`).join('');
-  $('colores').innerHTML=Object.keys(N).map(c=>[c,dePrecio(base).filter(p=>p.col.includes(c)).length]).filter(([c,k])=>k||colores.has(c)).map(([c,k])=>casilla('color',c,N[c][0],k,colores.has(c),`<i style="background:${N[c][1]}"></i>`)).join('');
-  $('g-precio').hidden=!conPrecio;
-  $('precios').innerHTML=tramos.map((t,i)=>casilla('precio',i,t[0],deColor(base).filter(p=>p.precio>=t[1]&&p.precio<=t[2]).length,precios.has(i))).join('');
+  $('lado').hidden=!conPrecio;
+  $('precios').innerHTML=tramos.map((t,i)=>casilla(i,t[0],base.filter(p=>p.precio>=t[1]&&p.precio<=t[2]).length,precios.has(i))).join('');
   $('cuenta').innerHTML=total?(pags>1?`${ini+1} a ${ini+ver.length} de ${total} packs`:total+(total===1?' pack':' packs')):'0 packs';
-  $('limpia').hidden=!n;
+  $('limpia').hidden=!precios.size;
   $('grid').innerHTML=ver.map(tarjeta).join('');$('vacio').hidden=!!total;
   $('paginas').hidden=pags<2;
   $('paginas').innerHTML=`<button data-p="${pagina-1}"${pagina===1?' disabled':''}>Anterior</button>`+Array.from({length:pags},(_,i)=>`<button class="num" data-p="${i+1}" aria-label="Página ${i+1}"${i+1===pagina?' aria-current="page"':''}>${i+1}</button>`).join('')+`<button data-p="${pagina+1}"${pagina===pags?' disabled':''}>Siguiente</button>`;
@@ -225,12 +221,11 @@ const pinta=()=>{
 const cambia=()=>{pagina=1;pinta()};
 const arriba=()=>{if($('catalogo').getBoundingClientRect().top<0)$('catalogo').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 $('cats').onclick=e=>{const b=e.target.closest('button');if(b){filtro=b.dataset.t;cambia();$('cats').querySelector('[aria-pressed=true]').focus({preventScroll:true})}};
-$('lado').onchange=e=>{const {g}=e.target.dataset,v=g==='precio'?+e.target.value:e.target.value,s=g==='precio'?precios:colores;
-  e.target.checked?s.add(v):s.delete(v);cambia();$('lado').querySelector(`[data-g=${g}][value="${v}"]`)?.focus({preventScroll:true})};
-const limpia=()=>{colores.clear();precios.clear();cambia()};
+$('lado').onchange=e=>{const v=+e.target.value;e.target.checked?precios.add(v):precios.delete(v);cambia();$('lado').querySelector(`[value="${v}"]`)?.focus({preventScroll:true})};
+const limpia=()=>{precios.clear();cambia()};
 $('limpia').onclick=limpia;$('vacio').querySelector('button').onclick=limpia;
 $('paginas').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){pagina=+b.dataset.p;pinta();arriba();$('paginas').querySelector('[aria-current]').focus({preventScroll:true})}};
-/* En el móvil no está el filtro de color: al estrechar la ventana se quitan los que hubiera */
+/* En el móvil no está el filtro de precio: al estrechar la ventana se quitan los que hubiera */
 matchMedia('(max-width:860px)').onchange=e=>{if(e.matches)limpia()};
 $('grid').onclick=e=>{const b=e.target.closest('.card');if(b)muestra(lista.findIndex(p=>p.id===b.dataset.id))};
 
