@@ -50,7 +50,7 @@ button,select{font:inherit;color:inherit;cursor:pointer}
 .logo{display:block;fill:currentColor}#logo .pendiente{fill:var(--flor)}
 
 .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.franja{background:url(logo/hojas-izq.webp) left center/auto 100% no-repeat,url(logo/hojas-der.webp) right center/auto 100% no-repeat,#f4e0d0;display:grid;grid-template:"logo titulo" auto "logo texto" auto/auto auto;place-content:center;align-items:center;column-gap:clamp(36px,7.3vw,105px);text-align:center;padding:31px 20px;margin-inline:calc(-1*var(--lado))}
+.franja{background:url(logo/helecho.webp) left center/auto 100% no-repeat,url(logo/flores.webp) right center/auto 100% no-repeat,#f4e0d0;display:grid;grid-template:"logo titulo" auto "logo texto" auto/auto auto;place-content:center;align-items:center;column-gap:clamp(36px,7.3vw,105px);text-align:center;padding:31px 20px;margin-inline:calc(-1*var(--lado))}
 .franja .logo{grid-area:logo;height:clamp(110px,12vw,172px);width:auto;color:var(--tierra)}
 .franja h1{grid-area:titulo;align-self:end;font:500 clamp(2.5rem,4vw,3.5rem)/1 var(--titulos);color:var(--tierra);margin:0}
 .franja p{grid-area:texto;align-self:start;font:500 13px/1.4 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--tierra);margin:16px 0 0}.franja .estrecho{display:none}
@@ -86,7 +86,7 @@ main{padding:0 var(--lado)}
 .paginas button:hover:enabled{border-color:var(--flor)}.paginas [aria-current]{background:var(--flor);border-color:var(--flor);color:#fff}.paginas :disabled{opacity:.45;cursor:default}
 
 
-/* Significado de la marca: cierra el catálogo con las hojas de la cabecera sobre el verde eucalipto de las fotos */
+/* Significado de la marca: cierra el catálogo con hojas sobre el verde eucalipto de las fotos */
 .sisu{background:url(logo/hojas-verde-izq.webp) left center/auto 100% no-repeat,url(logo/hojas-verde-der.webp) right center/auto 100% no-repeat,#546e5e;margin:64px calc(-1*var(--lado)) 0;padding:48px 20px 52px;text-align:center;color:#f7efe7}
 .sisu h2{font:500 clamp(2.5rem,4vw,3.5rem)/1 var(--titulos)}
 .sisu .origen{margin-top:10px;font-size:16px}
@@ -133,7 +133,7 @@ details li::before{content:"";position:absolute;left:0;top:7px;width:9px;height:
 }
 @media(max-width:640px){
   .sisu{margin-top:48px;padding-block:40px 44px;background-image:url(logo/hojas-verde-izq-movil.webp),url(logo/hojas-verde-der-movil.webp)}
-  .franja{grid-template:"logo texto" auto "titulo titulo" auto/auto auto;gap:6px 22px;padding-block:32px 24px;background-image:url(logo/hojas-izq-movil.webp),url(logo/hojas-der-movil.webp)}.franja .logo{height:84px}.franja h1{font-size:32px}.franja p{align-self:center;margin:0;font-size:13px;line-height:1.35;letter-spacing:.12em}.franja .ancho{display:none}.franja .estrecho{display:block}
+  .franja{grid-template:"logo texto" auto "titulo titulo" auto/auto auto;gap:6px 22px;padding-block:32px 24px;background-image:url(logo/helecho-movil.webp),url(logo/flores-movil.webp)}.franja .logo{height:84px}.franja h1{font-size:32px}.franja p{align-self:center;margin:0;font-size:13px;line-height:1.35;letter-spacing:.12em}.franja .ancho{display:none}.franja .estrecho{display:block}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nom{margin-top:12px;font-size:21px}.paginas{margin-top:36px}
   dialog{width:100vw;height:100dvh;max-height:none;margin:0;border-radius:0}
   .ficha{grid-template-columns:minmax(0,1fr)}.media{position:relative}.datos{padding:22px 18px 32px}.datos h2{font-size:36px;padding:0}.cerrar{position:fixed}
