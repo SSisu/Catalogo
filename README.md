@@ -1,8 +1,8 @@
 # SISU: catálogo de joyería de arcilla polimérica
 
-Catálogo web para ver los pendientes, sin opción de compra. Muestra 10 packs con filtro por categoría, todos seguidos, y una ficha para cada uno, con los consejos de cuidado.
+Catálogo web para ver los pendientes, sin opción de compra. Muestra 10 diseños con filtro por categoría, todos seguidos, y una ficha para cada uno, con los consejos de cuidado.
 
-Cada pack de la lista `packs` lleva `precio`, que es el de una unidad (un par). En los packs con varios pares en cada cartón (`cartones` y `porCarton`), el precio es por cartón. `FILTRO_PRECIO=true` enciende el filtro lateral por precio.
+Cada pack de la lista `packs` lleva `precio`, que es el de una unidad. En los que llevan `cartones`, el precio es por cartón. `FILTRO_PRECIO=true` enciende el filtro lateral por precio.
 
 Para verlo, abre `index.html` en el navegador.
 

@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <title>SISU, catálogo de joyería</title>
-<meta name="claude:search" content="Catálogo web de SISU, pendientes de arcilla polimérica hechos a mano, con 10 packs fotografiados. Se filtra por flores, corazones y formas geométricas, y cada pack abre una ficha con la foto ampliable, los modelos que incluye y sus colores. Cuenta también cómo cuidar las piezas. No incluye compra. También se puede llamar escaparate, portfolio de producto o lookbook.">
+<meta name="claude:search" content="Catálogo web de SISU, pendientes de arcilla polimérica hechos a mano, con 10 diseños fotografiados. Se filtra por flores, corazones y formas geométricas, y cada diseño abre una ficha con la foto ampliable, los modelos que incluye y sus colores. Cuenta también cómo cuidar las piezas. No incluye compra. También se puede llamar escaparate, portfolio de producto o lookbook.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="logo/simbolo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=DM+Sans:wght@400;500&display=swap">
-<meta name="description" content="Pendientes de arcilla polimérica modelados a mano. Mira el catálogo de packs, con precios y modelos.">
+<meta name="description" content="Pendientes de arcilla polimérica modelados a mano. Mira el catálogo, con precios y modelos.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:url" content="https://ssisu.github.io/Catalogo/">
 <meta property="og:title" content="SISU, joyería en arcilla polimérica">
-<meta property="og:description" content="Pendientes de arcilla polimérica modelados a mano. Mira el catálogo de packs, con precios y modelos.">
+<meta property="og:description" content="Pendientes de arcilla polimérica modelados a mano. Mira el catálogo, con precios y modelos.">
 <meta property="og:image" content="https://ssisu.github.io/Catalogo/logo/compartir.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -46,7 +46,7 @@ h2,h3{font-family:var(--titulos);font-weight:500;line-height:1.15;text-wrap:bala
 button,select{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--flor);outline-offset:3px}
 /* Detalles en mayúsculas espaciadas */
-.det,.cats button,.pares,dt,.pasa button,.paginas button,footer p{font:500 13px/1.4 var(--font);letter-spacing:.12em;text-transform:uppercase}
+.det,.cats button,dt,.pasa button,.paginas button,footer p{font:500 13px/1.4 var(--font);letter-spacing:.12em;text-transform:uppercase}
 .logo{display:block;fill:currentColor}#logo .pendiente{fill:var(--flor)}
 
 .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -79,7 +79,7 @@ main{padding:0 var(--lado)}
 .foto img{display:block;width:100%;height:100%;object-fit:cover;transform-origin:0 0}
 .nom{margin-top:16px;font:500 24px/1.15 var(--titulos)}.card:hover .nom{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 .dato{margin-top:4px;font-size:14px;line-height:1.5;color:var(--soft)}.card .precio{margin-top:4px;font-size:16px;line-height:1.5;font-weight:500}.card .precio+.dato{margin-top:0}
-.pares{color:var(--flor-texto)}.datos .precio{font-size:20px;line-height:1.4;font-weight:500}.datos small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
+.datos .precio{font-size:20px;line-height:1.4;font-weight:500}
 .vacio{padding:48px 0;text-align:center}
 .paginas{display:flex;justify-content:center;gap:8px;margin-top:48px}
 .paginas button{min-width:44px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:99px;background:#fff}.paginas .num{padding:0}
@@ -108,7 +108,7 @@ dialog::backdrop{background:#3e241980}
 .pips{position:absolute;left:0;right:0;bottom:30px;display:flex;justify-content:center;gap:7px;pointer-events:none}
 .pips i{width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px #3e241940}.pips .on{background:var(--flor)}
 .datos{display:grid;gap:16px;align-content:start;justify-items:start;padding:32px 28px 28px}.datos>*{width:100%}
-.datos h2{font-size:42px;line-height:1.05;padding-right:36px}.datos .pares{margin-top:-6px}
+.datos h2{font-size:42px;line-height:1.05;padding-right:36px}
 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;align-items:baseline;font-size:16px}dt{color:var(--soft)}
 dl .col{display:flex;flex-wrap:wrap;gap:4px 14px}dl .col span{display:inline-flex;align-items:center;gap:6px}dl .col i{flex:none;width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1px #3e241940}
 .modelos{display:grid;gap:10px}.modelos .det{color:var(--soft)}.modelos ul{list-style:none;display:grid;gap:8px}
@@ -156,7 +156,7 @@ details li::before{content:"";position:absolute;left:0;top:7px;width:9px;height:
       <button class="limpia" id="limpia" hidden>Quitar filtros</button>
     </aside>
     <div><div class="grid" id="grid"></div>
-      <div class="vacio" id="vacio" hidden><p>No hay ningún pack con esos filtros.</p><button class="limpia" data-limpia>Quitar filtros</button></div>
+      <div class="vacio" id="vacio" hidden><p>No hay ningún diseño con esos filtros.</p><button class="limpia" data-limpia>Quitar filtros</button></div>
       <nav class="paginas" id="paginas" aria-label="Páginas"></nav></div>
   </div>
 </section>
@@ -168,11 +168,11 @@ details li::before{content:"";position:absolute;left:0;top:7px;width:9px;height:
   <button class="cerrar" id="f-cerrar" aria-label="Cerrar">×</button>
   <div class="media"><button class="zoom" id="f-foto" aria-pressed="false"></button>
     <button class="nav a" id="f-a" aria-label="Vista anterior">‹</button><button class="nav s" id="f-s" aria-label="Vista siguiente">›</button><div class="pips" id="f-pips" aria-hidden="true"></div></div>
-  <div class="datos"><h2 id="f-nombre"></h2><p class="pares" id="f-pares"></p><p class="precio" id="f-precio"></p><p id="f-desc"></p>
+  <div class="datos"><h2 id="f-nombre"></h2><p class="precio" id="f-precio"></p><p id="f-desc"></p>
     <dl id="f-datos"></dl>
     <div class="modelos"><p class="det">Modelos</p><ul id="f-modelos"></ul></div>
     <details id="f-cuidados"><summary>Cuidados</summary><ul id="f-consejos"></ul></details>
-    <div class="pasa" id="f-pasa"><button id="f-ant">Pack anterior</button><button id="f-sig">Pack siguiente</button></div></div>
+    <div class="pasa" id="f-pasa"><button id="f-ant">Anterior</button><button id="f-sig">Siguiente</button></div></div>
 </div></dialog>
 
 <script>
@@ -189,8 +189,8 @@ const packs=[
 {id:'colgantes-de-color',zonas:[[.02,.46,.2,.58],[.275,.45,.48,.575],[.54,.44,.755,.58],[.78,.44,.965,.565]],nombre:'Colgantes',pares:4,precio:12,formas:['Geométricos','Corazones'],desc:'Colgantes de dos piezas con mezclas de color y brillo.',modelos:['Azules con brillo plateado','Óvalo jaspeado y medio círculo dorado','Triángulos en rosa, naranja y amarillo','Corazones dobles plateados'],medidas:'',col:['azul','plata','blanco','oro','rosa','naranja']},
 {id:'mini-flores',zonas:[[.67,.435,.91,.52],[.75,.555,.96,.645],[.12,.68,.365,.77],[.135,.845,.37,.935]],nombre:'Mini flores',pares:4,precio:7,formas:['Flores'],desc:'Flores pequeñas de botón con detalles en el centro.',modelos:['Blancas','Negras con centro cobrizo','Rosas jaspeadas en beige','Azules con centro brillante'],medidas:'',col:['blanco','negro','cobre','beige','azul']},
 {id:'corazones',grande:1,zonas:[[.15,.41,.46,.55],[.04,.56,.39,.78],[.57,.43,.85,.58],[.57,.565,.99,.89]],nombre:'Corazones',pares:4,precio:10,formas:['Corazones'],desc:'Corazones planos, unos con relieve floral y otros con motivos de color.',modelos:['Azules con relieve','Fucsias con relieve','Blancos con manchas doradas','Lima con corazones fucsia'],medidas:'',col:['azul','fucsia','blanco','oro','lima']},
-{id:'mini-botones',zonas:[[.68,.3,.91,.545],[.07,.24,.29,.43],[.69,.575,.905,.81],[.095,.55,.315,.785]],nombre:'Mini botones',pares:10,precio:12,cartones:4,porCarton:'2 o 3 pares',formas:['Corazones','Geométricos'],desc:'Botones pequeños agrupados en cuatro cartones para combinar.',modelos:['Hexágonos y gotas negros con toques cobrizos','Corazones y círculos negros con toques cobrizos','Hexágonos y círculos en blanco y fucsia, en tres tamaños','Corazones y círculos en lima y fucsia, en tres tamaños'],medidas:'',col:['negro','cobre','blanco','fucsia','lima']},
-{id:'blanco-y-fucsia',zonas:[[.345,.1,.6,.3],[.365,.37,.555,.53],[.345,.685,.555,.88]],nombre:'Blanco y fucsia',pares:5,precio:15,cartones:3,porCarton:'1 o 2 pares',formas:['Corazones','Geométricos'],desc:'Lunares y mármol en blanco y fucsia.',modelos:['Hexágonos colgantes de lunares','Óvalos y círculos jaspeados','Corazones y círculos de lunares'],medidas:'',col:['blanco','fucsia']}
+{id:'mini-botones',zonas:[[.68,.3,.91,.545],[.07,.24,.29,.43],[.69,.575,.905,.81],[.095,.55,.315,.785]],nombre:'Mini botones',pares:10,precio:12,cartones:4,formas:['Corazones','Geométricos'],desc:'Botones pequeños agrupados en cuatro cartones para combinar.',modelos:['Hexágonos y gotas negros con toques cobrizos','Corazones y círculos negros con toques cobrizos','Hexágonos y círculos en blanco y fucsia, en tres tamaños','Corazones y círculos en lima y fucsia, en tres tamaños'],medidas:'',col:['negro','cobre','blanco','fucsia','lima']},
+{id:'blanco-y-fucsia',zonas:[[.345,.1,.6,.3],[.365,.37,.555,.53],[.345,.685,.555,.88]],nombre:'Blanco y fucsia',pares:5,precio:15,cartones:3,formas:['Corazones','Geométricos'],desc:'Lunares y mármol en blanco y fucsia.',modelos:['Hexágonos colgantes de lunares','Óvalos y círculos jaspeados','Corazones y círculos de lunares'],medidas:'',col:['blanco','fucsia']}
 ].map(p=>({foto:'fotos/'+p.id+'.jpg',mini:'mini/'+p.id+'.jpg',...p}));
 
 /* CUIDADOS: los consejos que salen en la ficha de cada pack. */
@@ -215,7 +215,7 @@ const redondo=(p,i)=>{const z=p.zonas[i],e=.95/Math.max(z[2]-z[0],(z[3]-z[1])*4/
 const encuadre=p=>{const z=p.zonas,[x0,y0]=[0,1].map(k=>Math.min(...z.map(q=>q[k]))),[x1,y1]=[2,3].map(k=>Math.max(...z.map(q=>q[k])));
   const l=Math.min(1,Math.max(x1-x0,y1-y0)+.1),t=(a,c)=>-lim((a+c)/2-l/2,0,1-l)/l*100;return `translate(${t(x0,x1)}%,${t(y0,y1)}%) scale(${1/l})`};
 
-/* PRECIOS: "precio" es el de una unidad (un par), o el de un cartón en los packs que llevan "cartones".
+/* PRECIOS: "precio" es el de una unidad, o el de un cartón en los packs que llevan "cartones".
    El filtro lateral por precio está hecho: se enciende poniendo FILTRO_PRECIO en true. */
 const FILTRO_PRECIO=false;
 /* FILTROS Y PÁGINAS */
@@ -228,7 +228,7 @@ const tipos=['Todo','Flores','Corazones','Geométricos'];
 let filtro='Todo',precios=new Set,pagina=1,lista=packs,actual=0,vista=0;
 const deTipo=(t,l=packs)=>t==='Todo'?l:l.filter(p=>p.formas.includes(t));
 const dePrecio=l=>precios.size?l.filter(p=>p.precio&&[...precios].some(i=>p.precio>=tramos[i][1]&&p.precio<=tramos[i][2])):l;
-const tarjeta=p=>`<button class="card" data-id="${esc(p.id)}" aria-haspopup="dialog"><span class="foto"><img src="${esc(p.mini)}" alt="" width="900" height="1200" loading="lazy" style="transform:${encuadre(p)}"></span><span class="nom">${esc(p.nombre)}</span>${p.precio?`<span class="precio">${euros(p)}</span>`:''}<span class="dato">${p.cartones?`${p.cartones} cartones · `:''}${p.pares} pares</span></button>`;
+const tarjeta=p=>`<button class="card" data-id="${esc(p.id)}" aria-haspopup="dialog"><span class="foto"><img src="${esc(p.mini)}" alt="" width="900" height="1200" loading="lazy" style="transform:${encuadre(p)}"></span><span class="nom">${esc(p.nombre)}</span>${p.precio?`<span class="precio">${euros(p)}</span>`:''}</button>`;
 const casilla=(v,texto,n,si)=>`<label><input type="checkbox" value="${v}"${si?' checked':''}><span>${texto}</span><b>${n}</b></label>`;
 const pinta=()=>{
   const base=deTipo(filtro);lista=dePrecio(base);
@@ -237,7 +237,7 @@ const pinta=()=>{
   $('cats').innerHTML=tipos.map(t=>`<button aria-pressed="${t===filtro}" data-t="${t}">${t}</button>`).join('');
   $('lado').hidden=!conPrecio;
   $('precios').innerHTML=tramos.map((t,i)=>casilla(i,t[0],base.filter(p=>p.precio>=t[1]&&p.precio<=t[2]).length,precios.has(i))).join('');
-  $('cuenta').innerHTML=total?(pags>1?`${ini+1} a ${ini+ver.length} de ${total} packs`:total+(total===1?' pack':' packs')):'0 packs';
+  $('cuenta').innerHTML=total?(pags>1?`${ini+1} a ${ini+ver.length} de ${total} resultados`:total+(total===1?' resultado':' resultados')):'0 resultados';
   $('limpia').hidden=!precios.size;
   $('grid').innerHTML=ver.map(tarjeta).join('');$('vacio').hidden=!!total;
   $('paginas').hidden=pags<2;
@@ -267,8 +267,8 @@ const ver=i=>{
 };
 const muestra=i=>{
   actual=(i+lista.length)%lista.length;const p=lista[actual];
-  $('f-foto').innerHTML=`<img src="${esc(p.foto)}" alt="Pack ${esc(p.nombre)}: ${esc(p.modelos.join('; '))}" width="768" height="1024">`;
-  $('f-nombre').textContent=p.nombre;$('f-pares').textContent='Pack de '+(p.cartones?p.cartones+' cartones, ':'')+p.pares+' pares';$('f-precio').innerHTML=p.precio?`${euros(p)}<small>${p.cartones?`Cada cartón lleva ${p.porCarton}.`:'Cada unidad es un par.'}</small>`:'';$('f-precio').hidden=!p.precio;$('f-desc').textContent=p.desc;
+  $('f-foto').innerHTML=`<img src="${esc(p.foto)}" alt="${esc(p.nombre)}: ${esc(p.modelos.join('; '))}" width="768" height="1024">`;
+  $('f-nombre').textContent=p.nombre;$('f-precio').innerHTML=p.precio?`${euros(p)}`:'';$('f-precio').hidden=!p.precio;$('f-desc').textContent=p.desc;
   $('f-datos').innerHTML=(p.medidas?`<dt>Medidas</dt><dd>${esc(p.medidas)}</dd>`:'')+`<dt>Colores</dt><dd class="col">${puntos(p,1)}</dd>`;
   $('f-modelos').innerHTML=p.modelos.map((m,k)=>`<li><button aria-pressed="false"><i style="${redondo(p,k)}"></i>${esc(m)}</button></li>`).join('');
   $('f-pips').innerHTML='<i></i>'.repeat(p.modelos.length+1);$('f-cuidados').open=false;
