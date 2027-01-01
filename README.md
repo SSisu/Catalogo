@@ -1,6 +1,8 @@
 # SISU: catálogo de joyería de arcilla polimérica
 
-Catálogo web para ver los pendientes, sin opción de compra. Muestra 10 packs con filtros por forma y una ficha para cada uno, y una pestaña con los cuidados. La composición sigue la del catálogo Barro y Azahar.
+Catálogo web para ver los pendientes, sin opción de compra. Muestra 10 packs con filtros por categoría y color, orden, páginas de ocho y una ficha para cada uno, y una sección con los cuidados.
+
+Para poner precios, añade `precio:12.5` a cada pack de la lista `packs`. Al hacerlo aparecen el precio en las tarjetas y las fichas, el filtro por precio y el orden por precio.
 
 Para verlo, abre `index.html` en el navegador.
 
