@@ -10,6 +10,7 @@ Para verlo, abre `index.html` en el navegador.
 - `fotos/`: fotos de las fichas y de la portada.
 - `mini/`: miniaturas de la cuadrícula.
 - `logo/`: logo original en PNG, y versiones vectoriales del logo completo y del símbolo.
+- `estampado.py`: dibuja el estampado de hojas y la sombra de la portada, que están en `logo/`.
 - `originales/`: fotos sin retocar.
 - `ampliar-fotos.py`: script que amplió las fotos pequeñas para que se vean nítidas al acercar.
 - `igualar-fotos.py`: script que igualó la luz y el color de las fotos. Las rutas de los dos scripts son las del entorno donde se hicieron, así que hay que adaptarlas para usarlos en otro sitio.
@@ -22,9 +23,9 @@ Lema: «Resiliencia que brilla». Colores, en `:root` de `index.html`:
 - Bosque vivo `#788356`, equilibrio
 - Arcilla `#C57E58`, calidez
 - Flor interior `#C04F6B`, resiliencia
-- Luz natural `#F7EFE7`, serenidad
+- Luz natural `#F7EFE7`, serenidad. En la web se usa `#F9E9DB`, más cálido, como en la lámina de marca
 
-Los títulos usan Baskervville y los textos, Familjen Grotesk.
+Los títulos usan Baskervville y los textos, Lato.
 
 ## Estado
 
