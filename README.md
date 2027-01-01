@@ -2,7 +2,7 @@
 
 Catálogo web para ver los pendientes, sin opción de compra. Muestra 10 packs con filtro por categoría (y por color en ordenador), páginas de ocho y una ficha para cada uno, con los consejos de cuidado.
 
-Para poner precios, añade `precio:12.5` a cada pack de la lista `packs`. Al hacerlo aparecen el precio en las tarjetas y las fichas y el filtro por precio.
+Cada pack de la lista `packs` lleva `precio`, que es el de una unidad (un par). Mientras `ORIENTATIVOS` sea `true`, la web avisa de que son aproximados. `FILTRO_PRECIO=true` enciende el filtro lateral por precio.
 
 Para verlo, abre `index.html` en el navegador.
 
