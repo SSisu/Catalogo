@@ -25,7 +25,7 @@ Lema: «Resiliencia que brilla». Colores, en `:root` de `index.html`:
 - Flor interior `#C04F6B`, resiliencia
 - Luz natural `#F7EFE7`, serenidad. En la web se usa `#F9E9DB`, más cálido, como en la lámina de marca
 
-Los títulos usan Baskervville y los textos, Lato.
+Los títulos usan Cormorant Garamond, los textos, DM Sans, y los detalles van en mayúsculas espaciadas.
 
 ## Estado
 
