@@ -33,7 +33,7 @@ h2,h3{font-family:var(--titulos);font-weight:600;line-height:1.15;text-wrap:bala
 button,select{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--flor);outline-offset:3px}
 /* Detalles en mayúsculas espaciadas */
-.det,.cab h1,.tabs button,.filtros button,.movil,.movil select,.tag,.pares,.mas,dt,.pasa button,footer p{font:500 13px/1.4 var(--font);letter-spacing:.12em;text-transform:uppercase}
+.det,.cab h1,.tabs button,.filtros button,.movil,.movil select,.pares,.mas,dt,.pasa button,footer p{font:500 13px/1.4 var(--font);letter-spacing:.12em;text-transform:uppercase}
 .logo{display:block;fill:currentColor}#logo .pendiente{fill:var(--flor)}
 
 .cab{background:var(--luz);display:flex;justify-content:space-between;align-items:center;gap:24px;padding:16px var(--lado)}
@@ -52,14 +52,10 @@ main{padding:24px var(--lado) 0}
 .movil{display:none}.cuenta{font-size:14px;color:var(--soft)}
 
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 20px}
-.sec{grid-column:1/-1;display:flex;align-items:center;gap:16px;font-size:32px;margin-bottom:-8px}
-.sec:not(:first-child){margin-top:24px}.sec::after{content:"";flex:1;height:1px;background:var(--line)}
 .card{display:flex;flex-direction:column;padding:0;text-align:left;border:1px solid var(--line);border-radius:var(--radio);overflow:hidden;background:var(--luz)}
 .foto{display:block;width:100%;aspect-ratio:3/4;background:var(--line);overflow:hidden}
 .foto img{display:block;width:100%;height:100%;object-fit:cover}
 .info{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:100%;padding:16px 18px 18px}
-.tag{font-size:11px;line-height:1.3;padding:4px 10px;border-radius:99px}
-.tag.flores{background:#f3d3d6;color:#8a2c45}.tag.corazones{background:#f0cdb6;color:#74391a}.tag.geometricos{background:#dbdec6;color:#48512e}
 .nom{font:600 26px/1.1 var(--titulos)}.pares{color:var(--flor-texto)}
 .res{font-size:15px;line-height:1.5;color:var(--soft)}
 .pie{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin-top:auto;padding-top:6px}
@@ -91,7 +87,7 @@ dialog::backdrop{background:#3e241980}
 .nav{position:absolute;top:50%;margin-top:-22px;padding-bottom:3px}.nav.a{left:12px}.nav.s{right:12px}
 .pips{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:7px;pointer-events:none}
 .pips i{width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px #3e241940}.pips .on{background:var(--flor)}
-.datos{display:grid;gap:16px;align-content:start;justify-items:start;padding:32px 28px 28px}.datos>*{width:100%}.datos>.tag{width:auto}
+.datos{display:grid;gap:16px;align-content:start;justify-items:start;padding:32px 28px 28px}.datos>*{width:100%}
 .datos h2{font-size:42px;line-height:1.05;padding-right:36px}.datos .pares{margin-top:-6px}
 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;align-items:baseline;font-size:15px}dt{color:var(--soft);font-size:12px}
 dl .col{flex-wrap:wrap;gap:4px 14px}dl .col span{display:inline-flex;align-items:center;gap:6px}
@@ -115,8 +111,8 @@ details li::before{content:"";position:absolute;left:0;top:7px;width:9px;height:
   main{padding-top:10px}.filtros{display:none}.bar{justify-content:center;margin-bottom:14px}
   .movil{display:flex;align-items:center;gap:6px;color:var(--soft);font-size:12px}
   .movil select{appearance:none;-webkit-appearance:none;field-sizing:content;min-height:44px;padding:0 22px 0 4px;border:0;font-size:16px;letter-spacing:.06em;text-transform:none;color:var(--flor-texto);background:linear-gradient(45deg,transparent 50%,currentColor 50%) right 7px center/6px 6px no-repeat,linear-gradient(-45deg,transparent 50%,currentColor 50%) right 1px center/6px 6px no-repeat}
-  .grid{gap:12px}.sec{font-size:27px;margin-bottom:0}.sec:not(:first-child){margin-top:20px}
-  .card .tag,.card .res{display:none}.info{gap:5px;padding:12px 12px 14px}.nom{font-size:21px}.pares{font-size:12px}
+  .grid{gap:12px}
+  .card .res{display:none}.info{gap:5px;padding:12px 12px 14px}.nom{font-size:21px}.pares{font-size:12px}
   .pie{flex-direction:column;align-items:flex-start;gap:6px}.col{gap:4px}.col i{width:9px;height:9px}.card .mas{font-size:11px;letter-spacing:.06em}
   .paso{grid-template-columns:minmax(0,1fr);gap:36px}.paso:nth-child(even) .pic{order:0}.lupa{right:12px;bottom:-20px;width:32%}.paso:nth-child(even) .lupa{left:12px}.paso h3{font-size:29px}
   dialog{width:100vw;height:100dvh;max-height:none;margin:0;border-radius:0}
@@ -149,7 +145,7 @@ details li::before{content:"";position:absolute;left:0;top:7px;width:9px;height:
   <button class="cerrar" id="f-cerrar" aria-label="Cerrar">×</button>
   <div class="media"><button class="zoom" id="f-foto" aria-pressed="false"></button>
     <button class="nav a" id="f-a" aria-label="Vista anterior">‹</button><button class="nav s" id="f-s" aria-label="Vista siguiente">›</button><div class="pips" id="f-pips" aria-hidden="true"></div></div>
-  <div class="datos"><span id="f-tipo"></span><h2 id="f-nombre"></h2><p class="pares" id="f-pares"></p><p id="f-desc"></p>
+  <div class="datos"><h2 id="f-nombre"></h2><p class="pares" id="f-pares"></p><p id="f-desc"></p>
     <dl id="f-datos"></dl>
     <div class="modelos"><p class="det">Modelos</p><ul id="f-modelos"></ul></div>
     <details id="f-cuidados"><summary>Cuidados</summary><ul id="f-consejos"></ul></details>
@@ -184,7 +180,6 @@ const cuidados=[
 
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const clase=t=>t.normalize('NFD').replace(/[^a-z]/gi,'').toLowerCase();
 const puntos=(p,nombres)=>p.col.map(c=>nombres?`<span><i style="background:${N[c][1]}"></i>${N[c][0]}</span>`:`<i style="background:${N[c][1]}"></i>`).join('');
 const lim=(v,a,b)=>Math.min(b,Math.max(a,v));
 /* Transformación que lleva una zona de la foto al centro */
@@ -193,17 +188,16 @@ const cerca=(z,max)=>{const e=Math.min(max,.86/(z[2]-z[0]),.86/(z[3]-z[1])),t=(a
 const redondo=(p,i)=>{const z=p.zonas[i],e=.95/Math.max(z[2]-z[0],(z[3]-z[1])*4/3),h=e*4/3,f=(c,k)=>lim((c*k-.5)/(k-1),0,1)*100;
   return `background-image:url(${esc(p.mini)});background-size:${e*100}% ${h*100}%;background-position:${f((z[0]+z[2])/2,e)}% ${f((z[1]+z[3])/2,h)}%`};
 
-const formas=['Flores','Corazones','Geométricos'],tipos=['Todo',...formas];
-const deTipo=t=>t==='Todo'?formas.flatMap(f=>packs.filter(p=>p.formas[0]===f)):packs.filter(p=>p.formas.includes(t));
+const tipos=['Todo','Flores','Corazones','Geométricos'];
+const deTipo=t=>t==='Todo'?packs:packs.filter(p=>p.formas.includes(t));
 let filtro='Todo',lista=deTipo('Todo'),actual=0,vista=0;
-const tarjeta=p=>`<button class="card" data-id="${esc(p.id)}" aria-haspopup="dialog"><span class="foto"><img src="${esc(p.mini)}" alt="" width="900" height="1200" loading="lazy"></span><span class="info"><span class="tag ${clase(p.formas[0])}">${p.formas[0]}</span><span class="nom">${esc(p.nombre)}</span><span class="pares">${p.pares} pares</span><span class="res">${esc(p.desc)}</span><span class="pie"><span class="col">${puntos(p)}</span><span class="mas">Ver modelos</span></span></span></button>`;
+const tarjeta=p=>`<button class="card" data-id="${esc(p.id)}" aria-haspopup="dialog"><span class="foto"><img src="${esc(p.mini)}" alt="" width="900" height="1200" loading="lazy"></span><span class="info"><span class="nom">${esc(p.nombre)}</span><span class="pares">${p.pares} pares</span><span class="res">${esc(p.desc)}</span><span class="pie"><span class="col">${puntos(p)}</span><span class="mas">Ver modelos</span></span></span></button>`;
 const pinta=()=>{
   lista=deTipo(filtro);
   $('filtros').innerHTML=tipos.map(t=>`<button aria-pressed="${t===filtro}" data-t="${t}">${t} <b>${deTipo(t).length}</b></button>`).join('');
   $('f-movil').innerHTML=tipos.map(t=>`<option value="${t}"${t===filtro?' selected':''}>${t} (${deTipo(t).length})</option>`).join('');
   $('cuenta').textContent=lista.length+' packs';
-  /* En «Todo», cada forma lleva su encabezado */
-  $('grid').innerHTML=filtro==='Todo'?formas.map(f=>`<h2 class="sec">${f}</h2>`+lista.filter(p=>p.formas[0]===f).map(tarjeta).join('')).join(''):lista.map(tarjeta).join('');
+  $('grid').innerHTML=lista.map(tarjeta).join('');
 };
 $('filtros').onclick=e=>{const b=e.target.closest('button');if(b){filtro=b.dataset.t;pinta();$('filtros').querySelector('[aria-pressed=true]').focus()}};
 $('f-movil').onchange=e=>{filtro=e.target.value;pinta()};
@@ -228,7 +222,6 @@ const ver=i=>{
 const muestra=i=>{
   actual=(i+lista.length)%lista.length;const p=lista[actual];
   $('f-foto').innerHTML=`<img src="${esc(p.foto)}" alt="Pack ${esc(p.nombre)}: ${esc(p.modelos.join('; '))}" width="768" height="1024">`;
-  $('f-tipo').className='tag '+clase(p.formas[0]);$('f-tipo').textContent=p.formas[0];
   $('f-nombre').textContent=p.nombre;$('f-pares').textContent='Pack de '+p.pares+' pares';$('f-desc').textContent=p.desc;
   $('f-datos').innerHTML=(p.medidas?`<dt>Medidas</dt><dd>${esc(p.medidas)}</dd>`:'')+`<dt>Colores</dt><dd class="col">${puntos(p,1)}</dd>`;
   $('f-modelos').innerHTML=p.modelos.map((m,k)=>`<li><button aria-pressed="false"><i style="${redondo(p,k)}"></i>${esc(m)}</button></li>`).join('');
