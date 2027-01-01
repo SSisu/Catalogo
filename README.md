@@ -14,6 +14,18 @@ Para verlo, abre `index.html` en el navegador.
 - `ampliar-fotos.py`: script que amplió las fotos pequeñas para que se vean nítidas al acercar.
 - `igualar-fotos.py`: script que igualó la luz y el color de las fotos. Las rutas de los dos scripts son las del entorno donde se hicieron, así que hay que adaptarlas para usarlos en otro sitio.
 
+## Identidad
+
+Lema: «Resiliencia que brilla». Colores, en `:root` de `index.html`:
+
+- Tierra profunda `#3E2419`, fuerza
+- Bosque vivo `#788356`, equilibrio
+- Arcilla `#C57E58`, calidez
+- Flor interior `#C04F6B`, resiliencia
+- Luz natural `#F7EFE7`, serenidad
+
+Los títulos usan Baskervville y los textos, Familjen Grotesk.
+
 ## Estado
 
-El diseño usa los colores y el estilo de letra del logo de SISU. Los nombres de los packs y sus descripciones son provisionales.
+Los nombres de los packs y sus descripciones son provisionales.
