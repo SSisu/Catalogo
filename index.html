@@ -168,8 +168,8 @@ const packs=[
 {id:'colgantes-de-color',zonas:[[.02,.46,.2,.58],[.275,.45,.48,.575],[.54,.44,.755,.58],[.78,.44,.965,.565]],nombre:'Colgantes de color',pares:4,precio:12,formas:['Geométricos','Corazones'],desc:'Colgantes de dos piezas con mezclas de color y brillo.',modelos:['Azules con brillo plateado','Óvalo jaspeado y medio círculo dorado','Triángulos en rosa, naranja y amarillo','Corazones dobles plateados'],medidas:'',col:['azul','plata','blanco','oro','rosa','naranja']},
 {id:'mini-flores',zonas:[[.67,.435,.91,.52],[.75,.555,.96,.645],[.12,.68,.365,.77],[.135,.845,.37,.935]],nombre:'Mini flores',pares:4,precio:7,formas:['Flores'],desc:'Flores pequeñas de botón con detalles en el centro.',modelos:['Blancas','Negras con centro cobrizo','Rosas jaspeadas en beige','Azules con centro brillante'],medidas:'',col:['blanco','negro','cobre','beige','azul']},
 {id:'corazones',grande:1,zonas:[[.15,.41,.46,.55],[.04,.56,.39,.78],[.57,.43,.85,.58],[.57,.565,.99,.89]],nombre:'Corazones',pares:4,precio:10,formas:['Corazones'],desc:'Corazones planos, unos con relieve floral y otros con motivos de color.',modelos:['Azules con relieve','Fucsias con relieve','Blancos con manchas doradas','Lima con corazones fucsia'],medidas:'',col:['azul','fucsia','blanco','oro','lima']},
-{id:'mini-botones',zonas:[[.68,.3,.91,.545],[.07,.24,.29,.43],[.69,.575,.905,.81],[.095,.55,.315,.785]],nombre:'Mini botones',pares:10,precio:6,formas:['Corazones','Geométricos'],desc:'Botones pequeños agrupados en cuatro cartones para combinar.',modelos:['Hexágonos y gotas negros con toques cobrizos','Corazones y círculos negros con toques cobrizos','Hexágonos y círculos en blanco y fucsia, en tres tamaños','Corazones y círculos en lima y fucsia, en tres tamaños'],medidas:'',col:['negro','cobre','blanco','fucsia','lima']},
-{id:'blanco-y-fucsia',zonas:[[.345,.1,.6,.3],[.365,.37,.555,.53],[.345,.685,.555,.88]],nombre:'Blanco y fucsia',pares:5,precio:10,formas:['Corazones','Geométricos'],desc:'Lunares y mármol en blanco y fucsia.',modelos:['Hexágonos colgantes de lunares','Óvalos y círculos jaspeados','Corazones y círculos de lunares'],medidas:'',col:['blanco','fucsia']}
+{id:'mini-botones',zonas:[[.68,.3,.91,.545],[.07,.24,.29,.43],[.69,.575,.905,.81],[.095,.55,.315,.785]],nombre:'Mini botones',pares:10,precio:6,cartones:4,porCarton:'2 o 3 pares',formas:['Corazones','Geométricos'],desc:'Botones pequeños agrupados en cuatro cartones para combinar.',modelos:['Hexágonos y gotas negros con toques cobrizos','Corazones y círculos negros con toques cobrizos','Hexágonos y círculos en blanco y fucsia, en tres tamaños','Corazones y círculos en lima y fucsia, en tres tamaños'],medidas:'',col:['negro','cobre','blanco','fucsia','lima']},
+{id:'blanco-y-fucsia',zonas:[[.345,.1,.6,.3],[.365,.37,.555,.53],[.345,.685,.555,.88]],nombre:'Blanco y fucsia',pares:5,precio:10,cartones:3,porCarton:'1 o 2 pares',formas:['Corazones','Geométricos'],desc:'Lunares y mármol en blanco y fucsia.',modelos:['Hexágonos colgantes de lunares','Óvalos y círculos jaspeados','Corazones y círculos de lunares'],medidas:'',col:['blanco','fucsia']}
 ].map(p=>({foto:'fotos/'+p.id+'.jpg',mini:'mini/'+p.id+'.jpg',...p}));
 
 /* CUIDADOS: los consejos que salen en la ficha de cada pack. */
@@ -194,19 +194,19 @@ const redondo=(p,i)=>{const z=p.zonas[i],e=.95/Math.max(z[2]-z[0],(z[3]-z[1])*4/
 const encuadre=p=>{const z=p.zonas,[x0,y0]=[0,1].map(k=>Math.min(...z.map(q=>q[k]))),[x1,y1]=[2,3].map(k=>Math.max(...z.map(q=>q[k])));
   const l=Math.min(1,Math.max(x1-x0,y1-y0)+.1),t=(a,c)=>-lim((a+c)/2-l/2,0,1-l)/l*100;return `translate(${t(x0,x1)}%,${t(y0,y1)}%) scale(${1/l})`};
 
-/* PRECIOS: "precio" es el de una unidad (un par).
+/* PRECIOS: "precio" es el de una unidad (un par), o el de un cartón en los packs que llevan "cartones".
    El filtro lateral por precio está hecho: se enciende poniendo FILTRO_PRECIO en true. */
 const FILTRO_PRECIO=false;
 /* FILTROS Y PÁGINAS */
 const POR_PAGINA=8;
-const euros=n=>n.toLocaleString('es-ES',{style:'currency',currency:'EUR',minimumFractionDigits:n%1?2:0})+' / unidad';
+const euros=p=>p.precio.toLocaleString('es-ES',{style:'currency',currency:'EUR',minimumFractionDigits:p.precio%1?2:0})+(p.cartones?' / cartón':' / unidad');
 const conPrecio=FILTRO_PRECIO&&packs.some(p=>p.precio);
 const tramos=[['Hasta 10 €',0,10],['De 10 a 20 €',10.01,20],['Más de 20 €',20.01,1e9]];
 const tipos=['Todo','Flores','Corazones','Geométricos'];
 let filtro='Todo',precios=new Set,pagina=1,lista=packs,actual=0,vista=0;
 const deTipo=(t,l=packs)=>t==='Todo'?l:l.filter(p=>p.formas.includes(t));
 const dePrecio=l=>precios.size?l.filter(p=>p.precio&&[...precios].some(i=>p.precio>=tramos[i][1]&&p.precio<=tramos[i][2])):l;
-const tarjeta=p=>`<button class="card" data-id="${esc(p.id)}" aria-haspopup="dialog"><span class="foto"><img src="${esc(p.mini)}" alt="" width="900" height="1200" loading="lazy" style="transform:${encuadre(p)}"></span><span class="nom">${esc(p.nombre)}</span>${p.precio?`<span class="precio">${euros(p.precio)}</span>`:''}<span class="dato">${p.pares} pares</span></button>`;
+const tarjeta=p=>`<button class="card" data-id="${esc(p.id)}" aria-haspopup="dialog"><span class="foto"><img src="${esc(p.mini)}" alt="" width="900" height="1200" loading="lazy" style="transform:${encuadre(p)}"></span><span class="nom">${esc(p.nombre)}</span>${p.precio?`<span class="precio">${euros(p)}</span>`:''}<span class="dato">${p.cartones?`${p.cartones} cartones · `:''}${p.pares} pares</span></button>`;
 const casilla=(v,texto,n,si)=>`<label><input type="checkbox" value="${v}"${si?' checked':''}><span>${texto}</span><b>${n}</b></label>`;
 const pinta=()=>{
   const base=deTipo(filtro);lista=dePrecio(base);
@@ -246,7 +246,7 @@ const ver=i=>{
 const muestra=i=>{
   actual=(i+lista.length)%lista.length;const p=lista[actual];
   $('f-foto').innerHTML=`<img src="${esc(p.foto)}" alt="Pack ${esc(p.nombre)}: ${esc(p.modelos.join('; '))}" width="768" height="1024">`;
-  $('f-nombre').textContent=p.nombre;$('f-pares').textContent='Pack de '+p.pares+' pares';$('f-precio').innerHTML=p.precio?`${euros(p.precio)}<small>Cada unidad es un par.</small>`:'';$('f-precio').hidden=!p.precio;$('f-desc').textContent=p.desc;
+  $('f-nombre').textContent=p.nombre;$('f-pares').textContent='Pack de '+(p.cartones?p.cartones+' cartones, ':'')+p.pares+' pares';$('f-precio').innerHTML=p.precio?`${euros(p)}<small>${p.cartones?`Cada cartón lleva ${p.porCarton}.`:'Cada unidad es un par.'}</small>`:'';$('f-precio').hidden=!p.precio;$('f-desc').textContent=p.desc;
   $('f-datos').innerHTML=(p.medidas?`<dt>Medidas</dt><dd>${esc(p.medidas)}</dd>`:'')+`<dt>Colores</dt><dd class="col">${puntos(p,1)}</dd>`;
   $('f-modelos').innerHTML=p.modelos.map((m,k)=>`<li><button aria-pressed="false"><i style="${redondo(p,k)}"></i>${esc(m)}</button></li>`).join('');
   $('f-pips').innerHTML='<i></i>'.repeat(p.modelos.length+1);$('f-cuidados').open=false;
