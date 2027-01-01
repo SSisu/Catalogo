@@ -84,8 +84,9 @@ main{padding:0 var(--lado)}
 .paginas button:hover:enabled{border-color:var(--flor)}.paginas [aria-current]{background:var(--flor);border-color:var(--flor);color:#fff}.paginas :disabled{opacity:.45;cursor:default}
 
 
-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 24px;margin:56px var(--lado) 0;padding:24px 0 32px;border-top:1px solid var(--line);color:var(--soft)}
+footer{display:flex;align-items:center;justify-content:center;gap:24px;margin:56px var(--lado) 0;padding:24px 0 32px;border-top:1px solid var(--line);color:var(--soft)}
 footer .logo{height:60px;width:auto;color:var(--tierra)}
+footer p{line-height:1.7}
 
 dialog{width:min(960px,calc(100% - 32px));max-width:none;max-height:calc(100dvh - 32px);padding:0;border:0;border-radius:var(--radio);background:var(--fondo);color:var(--tierra);overflow:auto;overscroll-behavior:contain}
 dialog::backdrop{background:#3e241980}
@@ -152,7 +153,7 @@ details li::before{content:"";position:absolute;left:0;top:7px;width:9px;height:
   </div>
 </section>
 </main>
-<footer><svg class="logo" viewBox="408 184 968 712" role="img" aria-label="SISU"><use href="#logo"/></svg><p>Modelada a mano, llevada con alma</p></footer>
+<footer><svg class="logo" viewBox="408 184 968 712" role="img" aria-label="SISU"><use href="#logo"/></svg><p>Modelada a mano,<br>llevada con alma</p></footer>
 
 <dialog id="ficha" aria-labelledby="f-nombre"><div class="ficha">
   <button class="cerrar" id="f-cerrar" aria-label="Cerrar">×</button>
