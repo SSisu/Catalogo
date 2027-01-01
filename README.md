@@ -19,7 +19,7 @@ Para verlo, abre `index.html` en el navegador.
 
 ## Identidad
 
-Lema: «Resiliencia que brilla». Colores, en `:root` de `index.html`:
+Eslogan: «Modelada a mano, llevada con alma». Colores, en `:root` de `index.html`:
 
 - Tierra profunda `#3E2419`, fuerza
 - Bosque vivo `#788356`, equilibrio
