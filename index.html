@@ -84,7 +84,12 @@ main{padding:0 var(--lado)}
 .paginas button:hover:enabled{border-color:var(--flor)}.paginas [aria-current]{background:var(--flor);border-color:var(--flor);color:#fff}.paginas :disabled{opacity:.45;cursor:default}
 
 
-footer{display:flex;align-items:center;justify-content:center;gap:24px;margin:56px var(--lado) 0;padding:24px 0 32px;border-top:1px solid var(--line);color:var(--soft)}
+/* Significado de la marca: cierra el catálogo con las mismas hojas de la cabecera */
+.sisu{background:url(logo/hojas-izq.webp) left center/auto 100% no-repeat,url(logo/hojas-der.webp) right center/auto 100% no-repeat,#f4e0d0;margin:64px calc(-1*var(--lado)) 0;padding:48px 20px 52px;text-align:center;color:var(--tierra)}
+.sisu h2{font:500 clamp(2.5rem,4vw,3.5rem)/1 var(--titulos)}
+.sisu .origen{margin-top:10px;font-size:15px;color:var(--soft)}
+.sisu .sentido{max-width:26ch;margin:20px auto 0;font:500 clamp(1.5rem,2.2vw,1.875rem)/1.3 var(--titulos);text-wrap:balance}
+footer{display:flex;align-items:center;justify-content:center;gap:24px;margin:0 var(--lado);padding:28px 0 32px;color:var(--soft)}
 footer .logo{height:60px;width:auto;color:var(--tierra)}
 footer p{line-height:1.7}
 
@@ -125,6 +130,7 @@ details li::before{content:"";position:absolute;left:0;top:7px;width:9px;height:
   .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 12px}
 }
 @media(max-width:640px){
+  .sisu{margin-top:48px;padding-block:40px 44px;background-image:url(logo/hojas-izq-movil.webp),url(logo/hojas-der-movil.webp)}
   .franja{grid-template:"logo texto" auto "titulo titulo" auto/auto auto;gap:6px 22px;padding-block:32px 24px;background-image:url(logo/hojas-izq-movil.webp),url(logo/hojas-der-movil.webp)}.franja .logo{height:84px}.franja h1{font-size:32px}.franja p{align-self:center;margin:0;font-size:13px;line-height:1.35;letter-spacing:.12em}.franja .ancho{display:none}.franja .estrecho{display:block}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nom{margin-top:12px;font-size:21px}.paginas{margin-top:36px}
   dialog{width:100vw;height:100dvh;max-height:none;margin:0;border-radius:0}
@@ -152,6 +158,7 @@ details li::before{content:"";position:absolute;left:0;top:7px;width:9px;height:
       <nav class="paginas" id="paginas" aria-label="Páginas"></nav></div>
   </div>
 </section>
+<section class="sisu" aria-labelledby="sisu-t"><h2 id="sisu-t">Sisu</h2><p class="origen">Palabra finlandesa</p><p class="sentido">La fuerza interior que nos hace seguir adelante, incluso cuando parece que ya no queda.</p></section>
 </main>
 <footer><svg class="logo" viewBox="408 184 968 712" role="img" aria-label="SISU"><use href="#logo"/></svg><p>Modelada a mano,<br>llevada con alma</p></footer>
 
