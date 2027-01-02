@@ -1,1 +1,42 @@
-{"grandes-formatos":[0.1,0.885],"flores-y-ovalos":[0.72,0.95],"dorados":[0.1,0.885],"girasoles":[0.1,0.885],"naranja-y-oro":[0.17,0.93],"colgantes-de-color":[0.3,0.982],"mini-flores":[0.47,0.9],"corazones":[0.31,0.965],"mini-botones":[0.2,0.95],"blanco-y-fucsia":[0.1,0.885]}
+{
+ "grandes-formatos": [
+  0.8186,
+  0.925
+ ],
+ "flores-y-ovalos": [
+  0.8186,
+  0.925
+ ],
+ "dorados": [
+  0.1,
+  0.925
+ ],
+ "girasoles": [
+  0.4593,
+  0.925
+ ],
+ "naranja-y-oro": [
+  0.1,
+  0.925
+ ],
+ "colgantes-de-color": [
+  0.4593,
+  0.925
+ ],
+ "mini-flores": [
+  0.47994,
+  0.925
+ ],
+ "corazones": [
+  0.4593,
+  0.925
+ ],
+ "mini-botones": [
+  0.7609,
+  0.18
+ ],
+ "blanco-y-fucsia": [
+  0.11459,
+  0.5525
+ ]
+}
