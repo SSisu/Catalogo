@@ -9,12 +9,12 @@ from PIL import Image
 R=os.path.dirname(os.path.abspath(__file__))+'/'
 P=json.load(open(R+'logo/posicion-s.json'));S=Image.open(R+'logo/simbolo.png').convert('RGBA')
 rgb=lambda h:np.array([int(h[i:i+2],16) for i in(1,3,5)],float)
-def halo(i,h):  # degradado circular de tres puntos: color, opacidad y distancia al centro
+def halo(i,h):  # degradado circular de Canva: "radio" llega a la esquina del cuadro y "borde" es donde acaba el círculo
     k=i.width/1080;a=np.asarray(i).astype(float);y,x=np.mgrid[:i.height,:i.width]
-    d=np.hypot(x+.5-h['x']*k,y+.5-h['y']*k)/(h['radio']*k);p=[q[0] for q in h['puntos']]
-    al=np.interp(d,p,[q[2] for q in h['puntos']])*(d<=1)
-    c=np.stack([np.interp(d,p,[rgb(q[1])[j]*q[2] for q in h['puntos']]) for j in range(3)],-1)*(d<=1)[...,None]
-    return Image.fromarray((a*(1-al[...,None])+c).round().clip(0,255).astype('uint8'))
+    r=np.hypot(x+.5-h['x']*k,y+.5-h['y']*k)/k;d=r/h['radio'];p=[q[0] for q in h['puntos']]
+    al=(np.interp(d,p,[q[2] for q in h['puntos']])*(r<=h['borde']))[...,None]
+    c=np.stack([np.interp(d,p,[rgb(q[1])[j] for q in h['puntos']]) for j in range(3)],-1)
+    return Image.fromarray((a*(1-al)+c*al).round().clip(0,255).astype('uint8'))
 def poner(i,v):
     k=i.width/1080
     if v.get('halo'):i=halo(i,P['halo'])
