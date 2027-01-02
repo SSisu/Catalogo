@@ -96,6 +96,7 @@ main{padding:0 var(--lado)}
 footer{display:flex;align-items:center;justify-content:center;gap:24px;margin:0 var(--lado);padding:28px 0 32px;color:var(--soft)}
 footer .logo{height:60px;width:auto;color:var(--tierra)}
 footer p{line-height:1.7}
+.tel{display:inline-flex;align-items:center;min-height:44px;margin-bottom:-10px;color:var(--flor-texto);font-weight:500;text-decoration:none}.tel:hover{text-decoration:underline;text-underline-offset:4px}
 
 dialog{width:min(960px,calc(100% - 32px));max-width:none;max-height:calc(100dvh - 32px);padding:0;border:0;border-radius:var(--radio);background:var(--fondo);color:var(--tierra);overflow:auto;overscroll-behavior:contain}
 dialog::backdrop{background:#3e241980}
@@ -166,7 +167,7 @@ details li::before{content:"";position:absolute;left:0;top:7px;width:9px;height:
 </section>
 <section class="sisu" aria-labelledby="sisu-t"><h2 id="sisu-t">Sisu</h2><p class="origen">Palabra finlandesa</p><p class="sentido">La fuerza interior que nos hace seguir adelante, incluso cuando parece que ya no queda.</p></section>
 </main>
-<footer><svg class="logo" viewBox="408 184 968 712" role="img" aria-label="SISU"><use href="#logo"/></svg><p>Modelada a mano,<br>llevada con alma</p></footer>
+<footer><svg class="logo" viewBox="408 184 968 712" role="img" aria-label="SISU"><use href="#logo"/></svg><div><p>Modelada a mano,<br>llevada con alma</p><a class="tel" href="tel:+34666401003" aria-label="Llamar al 666 401 003">666 401 003</a></div></footer>
 
 <dialog id="ficha" aria-labelledby="f-nombre"><div class="ficha">
   <button class="cerrar" id="f-cerrar" aria-label="Cerrar">×</button>
