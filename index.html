@@ -106,8 +106,8 @@ dialog::backdrop{background:#3e241980}
 .media{position:sticky;top:0;align-self:start}
 .zoom{display:block;width:100%;aspect-ratio:3/4;padding:0;border:0;background:var(--line);overflow:hidden;cursor:zoom-in}
 .zoom img{display:block;width:100%;height:100%;object-fit:cover;transform-origin:0 0;transition:transform .35s}.zoom[aria-pressed=true]{cursor:zoom-out}
-.nav{position:absolute;bottom:12px;padding-bottom:3px}.nav.a{left:12px}.nav.s{right:12px}
-@media(max-width:760px){.nav,.nav:hover{bottom:3px;border:4px solid transparent;background-clip:padding-box}.nav.a{left:3px}.nav.s{right:3px}}
+.nav{position:absolute;bottom:12px;padding-bottom:3px}.nav.a{left:12px}.nav.s{left:64px}
+@media(max-width:760px){.nav,.nav:hover{bottom:3px;border:4px solid transparent;background-clip:padding-box}.nav.a{left:3px}.nav.s{left:47px}}
 .pips{position:absolute;left:0;right:0;bottom:30px;display:flex;justify-content:center;gap:7px;pointer-events:none}
 .pips i{width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px #3e241940}.pips .on{background:var(--flor)}
 .datos{display:grid;gap:16px;align-content:start;justify-items:start;padding:64px 28px 28px}.datos>*{width:100%}
@@ -215,8 +215,6 @@ const redondo=(p,i)=>{const z=p.zonas[i],e=.95/Math.max(z[2]-z[0],(z[3]-z[1])*4/
   return `background-image:url(${esc(p.mini)});background-size:${e*100}% ${h*100}%;background-position:${f((z[0]+z[2])/2,e)}% ${f((z[1]+z[3])/2,h)}%`};
 
 /* Encuadre de la miniatura: centra los pendientes y deja un margen parecido en todos los packs, sin cambiar la proporción 3:4 */
-const encuadre=p=>{const z=p.zonas,[x0,y0]=[0,1].map(k=>Math.min(...z.map(q=>q[k]))),[x1,y1]=[2,3].map(k=>Math.max(...z.map(q=>q[k])));
-  const l=Math.min(1,Math.max(x1-x0,y1-y0)+.1),t=(a,c)=>-lim((a+c)/2-l/2,0,1-l)/l*100;return `translate(${t(x0,x1)}%,${t(y0,y1)}%) scale(${1/l})`};
 
 /* PRECIOS: "precio" es el de una unidad, o el de un cartón en los packs que llevan "cartones".
    El filtro lateral por precio está hecho: se enciende poniendo FILTRO_PRECIO en true. */
@@ -231,7 +229,7 @@ const tipos=['Todo','Flores','Corazones','Geométricos'];
 let filtro='Todo',precios=new Set,pagina=1,lista=packs,actual=0,vista=0;
 const deTipo=(t,l=packs)=>t==='Todo'?l:l.filter(p=>p.formas.includes(t));
 const dePrecio=l=>precios.size?l.filter(p=>p.precio&&[...precios].some(i=>p.precio>=tramos[i][1]&&p.precio<=tramos[i][2])):l;
-const tarjeta=p=>`<button class="card" data-id="${esc(p.id)}" aria-haspopup="dialog"><span class="foto"><img src="${esc(p.mini)}" alt="" width="900" height="1200" loading="lazy" style="transform:${encuadre(p)}"></span><span class="pie-card"><span class="nom">${esc(p.nombre)}</span>${p.precio?`<span class="precio">${euros(p)}</span>`:''}</span></button>`;
+const tarjeta=p=>`<button class="card" data-id="${esc(p.id)}" aria-haspopup="dialog"><span class="foto"><img src="${esc(p.mini.replace('-s.jpg','-l.jpg'))}" alt="" width="900" height="1200" loading="lazy"></span><span class="pie-card"><span class="nom">${esc(p.nombre)}</span>${p.precio?`<span class="precio">${euros(p)}</span>`:''}</span></button>`;
 const casilla=(v,texto,n,si)=>`<label><input type="checkbox" value="${v}"${si?' checked':''}><span>${texto}</span><b>${n}</b></label>`;
 const pinta=()=>{
   const base=deTipo(filtro);lista=dePrecio(base);
