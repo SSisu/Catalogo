@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>SISU, catálogo de joyería</title>
-<meta name="claude:search" content="Catálogo web de SISU, pendientes de arcilla polimérica hechos a mano, con 10 diseños fotografiados. Se filtra por flores, corazones y formas geométricas, y cada diseño abre una ficha con la foto ampliable, los modelos que incluye y sus colores. Cuenta también cómo cuidar las piezas. No incluye compra. También se puede llamar escaparate, portfolio de producto o lookbook.">
+<meta name="claude:search" content="Catálogo web de SISU, pendientes de arcilla polimérica hechos a mano, con 10 diseños fotografiados. Se filtra por flores, corazones y formas geométricas, y cada diseño abre una ficha con la foto ampliable y los modelos que incluye. Cuenta también cómo cuidar las piezas. No incluye compra. También se puede llamar escaparate, portfolio de producto o lookbook.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="logo/simbolo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=DM+Sans:wght@400;500&display=swap">
@@ -112,7 +112,7 @@ dialog::backdrop{background:#3e241980}
 .datos{display:grid;gap:16px;align-content:start;justify-items:start;padding:64px 28px 28px}.datos>*{width:100%}
 .cabeza{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.cabeza .precio{flex:none;white-space:nowrap}.datos h2{font-size:36px;line-height:1.05}
 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;align-items:baseline;font-size:16px}dt{color:var(--soft)}
-dl .col{display:flex;flex-wrap:wrap;gap:4px 14px}dl .col span{display:inline-flex;align-items:center;gap:6px}dl .col i{flex:none;width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1px #3e241940}
+dl[hidden]{display:none}
 .modelos{display:grid;gap:10px}.modelos .det{color:var(--soft)}.modelos ul{list-style:none;display:grid;gap:8px}
 .modelos button{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:5px 16px 5px 6px;text-align:left;font-size:16px;line-height:1.3;border:1px solid var(--line);border-radius:99px;background:#fff}
 .modelos button:hover{border-color:var(--arcilla)}.modelos [aria-pressed=true]{border-color:var(--flor);box-shadow:inset 0 0 0 1px var(--flor)}
@@ -206,7 +206,6 @@ const cuidados=[
 
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const puntos=(p,nombres)=>p.col.map(c=>nombres?`<span><i style="background:${N[c][1]}"></i>${N[c][0]}</span>`:`<i style="background:${N[c][1]}"></i>`).join('');
 const lim=(v,a,b)=>Math.min(b,Math.max(a,v));
 /* Transformación que lleva una zona de la foto al centro */
 const cerca=(z,max)=>{const e=Math.min(max,.86/(z[2]-z[0]),.86/(z[3]-z[1])),t=(a,c)=>lim(.5-(a+c)/2*e,1-e,0)*100;return `translate(${t(z[0],z[2])}%,${t(z[1],z[3])}%) scale(${e})`};
@@ -272,7 +271,7 @@ const muestra=i=>{
   actual=(i+lista.length)%lista.length;const p=lista[actual];
   $('f-foto').innerHTML=`<img src="${esc(p.foto)}" alt="${esc(p.nombre)}: ${esc(p.modelos.join('; '))}" width="768" height="1024">`;
   $('f-nombre').textContent=p.nombre;$('f-precio').innerHTML=p.precio?`${euros(p)}`:'';$('f-precio').hidden=!p.precio;$('f-desc').textContent=p.desc;
-  $('f-datos').innerHTML=(p.medidas?`<dt>Medidas</dt><dd>${esc(p.medidas)}</dd>`:'')+`<dt>Colores</dt><dd class="col">${puntos(p,1)}</dd>`;
+  $('f-datos').innerHTML=p.medidas?`<dt>Medidas</dt><dd>${esc(p.medidas)}</dd>`:'';$('f-datos').hidden=!p.medidas;
   $('f-modelos').innerHTML=p.modelos.map((m,k)=>`<li><button aria-pressed="false"><i style="${redondo(p,k)}"></i>${esc(m)}</button></li>`).join('');
   $('f-pips').innerHTML='<i></i>'.repeat(p.modelos.length+1);$('f-cuidados').open=false;
   ver(0);
